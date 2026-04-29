@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="pa coba.css">
+</head>
+<body>
+     <div class="methods">
+        <h3>Pilih Metode Pembayaran</h3>
+
+        <label>
+            <input type="radio" name="payment" value="bca">
+            Transfer Bank (BCA)
+        </label>
+        <br><br>
+
+        <label>
+            <input type="radio" name="payment" value="gopay">
+            GoPay
+        </label>
+        <br><br>
+
+        <label>
+            <input type="radio" name="payment" value="dana">
+            DANA
+        </label>
+        <br><br>
+
+        <button id="payButton">Bayar Sekarang</button>
+    </div>
+
+    <script>
+        document.getElementById("payButton").addEventListener("click", function () {
+            let pilihan = document.querySelector('input[name="payment"]:checked');
+
+            if (!pilihan) {
+                alert("Silakan pilih metode pembayaran!");
+                return;
+            }
+
+            if (pilihan.value === "bca") {
+                window.location.href = "https://www.bca.co.id";
+            } 
+            else if (pilihan.value === "gopay") {
+                window.location.href = "https://www.gopay.co.id";
+            } 
+            else if (pilihan.value === "dana") {
+                window.location.href = "https://www.dana.id";
+            }
+        });
+    </script>
+
+</body>
+</html>
